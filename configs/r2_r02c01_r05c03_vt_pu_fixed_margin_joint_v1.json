@@ -1,0 +1,59 @@
+{
+  "version": "vt_pu_fixed_margin_joint_v1",
+  "output_root": "results/revision_round2/r2_r02c01_r05c03_vt_pu_fixed_margin_joint_v1",
+  "fixed_kappa": 11.859232487307075,
+  "policy_seeds": [
+    1,
+    3,
+    5
+  ],
+  "evaluation_seeds": [
+    860101,
+    860102,
+    860103,
+    860104,
+    860105,
+    860106,
+    860107,
+    860108,
+    860109,
+    860110,
+    860111,
+    860112,
+    860113,
+    860114,
+    860115,
+    860116,
+    860117,
+    860118,
+    860119,
+    860120,
+    860121,
+    860122,
+    860123,
+    860124,
+    860125
+  ],
+  "warmup_slots": 500,
+  "scored_slots": 5000,
+  "service_min_bits": 3200,
+  "workers": 3,
+  "bootstrap_seed": 20261015,
+  "bootstrap_draws": 10000,
+  "points": [
+    {
+      "point_id": "joint_60_fixed_reference_kappa",
+      "source_condition": "joint_margin_2",
+      "factor": 1,
+      "baseline_point_id": "joint_60_x1",
+      "speed_kmh": 60
+    },
+    {
+      "point_id": "joint_120_fixed_reference_kappa",
+      "source_condition": "high120_joint_margin_2",
+      "factor": 1,
+      "baseline_point_id": "joint_120_x1",
+      "speed_kmh": 120
+    }
+  ]
+}

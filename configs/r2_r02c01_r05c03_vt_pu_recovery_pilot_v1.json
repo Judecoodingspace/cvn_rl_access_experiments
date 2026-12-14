@@ -1,0 +1,25 @@
+{
+  "version": "vt_pu_recovery_pilot_v1",
+  "output_root": "results/revision_round2/r2_r02c01_r05c03_vt_pu_recovery_pilot_v1",
+  "source_config": "configs/r2_r02c01_r05c03_vt_pu_robustness_v1.json",
+  "policy_seeds": [1, 3, 5],
+  "evaluation_seeds": [860101, 860113, 860125],
+  "condition_ids": ["reference_60", "joint_margin_2"],
+  "variants": [
+    {"variant_id": "P0", "theta_source": "original_frozen_neural", "update_slots": 10},
+    {"variant_id": "P1", "theta_source": "causal_markov_one_step", "update_slots": 10},
+    {"variant_id": "P2", "theta_source": "causal_markov_one_step", "update_slots": 1}
+  ],
+  "warmup_slots": 500,
+  "scored_slots": 5000,
+  "theta_start_slot": 50,
+  "traffic": {"p01": 0.2, "p10": 0.2},
+  "protection_margin": 2,
+  "underlay_power_cap_min": 0.2,
+  "overlay_theta_min": null,
+  "underlay_theta_min": null,
+  "target_pu_access_rate": 0.01,
+  "target_plr": 0.16066970545218565,
+  "purpose": "mechanism diagnosis only; development pool; no neural or RL training; no target guarantee",
+  "authorization": "Author requested starting the next experiment on 2026-10-14; bounded causal pilot before manual long formal runs."
+}

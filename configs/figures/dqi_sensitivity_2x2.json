@@ -1,0 +1,433 @@
+{
+  "layout": [
+    2,
+    2
+  ],
+  "output": "reports/figures/dqi_sensitivity_exploratory_combined.pdf",
+  "check_dir": "tmp/figure_checks/dqi_sensitivity_2x2",
+  "mode": "existing_median",
+  "datasets": {
+    "values": {
+      "path": "results/revision_round2/r2_r05c02_dqi_sensitivity_reference_v1/all_paired_seed_results.csv",
+      "required_fields": [
+        "condition_id",
+        "seed",
+        "gain_mbps",
+        "group",
+        "full_goodput_mbps",
+        "baseline_goodput_mbps",
+        "qv",
+        "qt",
+        "horizon_ms",
+        "delay_ms"
+      ],
+      "unique_keys": [
+        "condition_id",
+        "seed"
+      ],
+      "row_semantics": "One matched-seed gain of five-episode system-goodput means; not individual episodes"
+    },
+    "summary": {
+      "path": "results/revision_round2/r2_r05c02_dqi_sensitivity_reference_v1/selected_seed_combination.csv",
+      "required_fields": [
+        "condition_id",
+        "seed",
+        "gain_mbps",
+        "group",
+        "selection_rule"
+      ],
+      "unique_keys": [
+        "condition_id"
+      ],
+      "row_semantics": "Existing per-condition median and its representative seed; do not average again"
+    }
+  },
+  "fields": {
+    "condition": "condition_id",
+    "seed": "seed",
+    "value": "gain_mbps"
+  },
+  "expected_seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "metric": {
+    "input_scope": "system_total",
+    "display_scope": "system_total",
+    "unit": "Mbps",
+    "ylabel": "System goodput gain\nFull - Prediction-only (Mbps)",
+    "definition": "mean(Full goodput_mbps episodes) - mean(matched B00 goodput_mbps episodes); no division by N"
+  },
+  "methods": {
+    "vehicle": {
+      "label": "Vehicle quantile (a)",
+      "color": "blue",
+      "marker": "o",
+      "linestyle": "--"
+    },
+    "time": {
+      "label": "Time quantile (a)",
+      "color": "orange",
+      "marker": "s",
+      "linestyle": "--"
+    },
+    "main": {
+      "label": "Main: 10 ms (b-d)",
+      "color": "blue",
+      "marker": "o",
+      "linestyle": "--"
+    },
+    "stress": {
+      "label": "Stress: 500 ms (d)",
+      "color": "orange",
+      "marker": "s",
+      "linestyle": "--"
+    }
+  },
+  "method_order": [
+    "vehicle",
+    "time",
+    "main",
+    "stress"
+  ],
+  "legend_columns": 2,
+  "footer": "",
+  "panels": [
+    {
+      "caption": "(a) Quantiles",
+      "xlabel": "Lower-tail quantile",
+      "filters": {
+        "group": "main"
+      },
+      "xlim": [
+        0.025,
+        0.225
+      ],
+      "xticks": [
+        0.05,
+        0.1,
+        0.2
+      ],
+      "xticklabels": [
+        "0.05",
+        "0.10",
+        "0.20"
+      ],
+      "ylim": [
+        -45,
+        50
+      ],
+      "yticks": [
+        -40,
+        -20,
+        0,
+        20,
+        40
+      ],
+      "series": [
+        {
+          "method": "vehicle",
+          "points": [
+            {
+              "condition": "C01",
+              "x": 0.05
+            },
+            {
+              "condition": "C00",
+              "x": 0.1
+            },
+            {
+              "condition": "C02",
+              "x": 0.2
+            }
+          ],
+          "x_field": "qv"
+        },
+        {
+          "method": "time",
+          "seed_offset_pt": -5,
+          "points": [
+            {
+              "condition": "C03",
+              "x": 0.05
+            },
+            {
+              "condition": "C00",
+              "x": 0.1,
+              "annotate": false
+            },
+            {
+              "condition": "C04",
+              "x": 0.2
+            }
+          ],
+          "x_field": "qt"
+        }
+      ],
+      "paper_setting": {
+        "x": 0.1,
+        "source_line": 250,
+        "interpretation": "explicit value in paper正文",
+        "style": "point_rings",
+        "highlights": [
+          {
+            "method": "vehicle",
+            "condition": "C00",
+            "size_pt": 7.0
+          },
+          {
+            "method": "time",
+            "condition": "C00",
+            "size_pt": 5.3
+          }
+        ]
+      }
+    },
+    {
+      "caption": "(b) Horizon",
+      "xlabel": "Future horizon (ms)",
+      "filters": {
+        "group": "main"
+      },
+      "xlim": [
+        25,
+        225
+      ],
+      "xticks": [
+        50,
+        100,
+        200
+      ],
+      "ylim": [
+        -45,
+        50
+      ],
+      "yticks": [
+        -40,
+        -20,
+        0,
+        20,
+        40
+      ],
+      "series": [
+        {
+          "method": "main",
+          "points": [
+            {
+              "condition": "C05",
+              "x": 50
+            },
+            {
+              "condition": "C00",
+              "x": 100
+            },
+            {
+              "condition": "C06",
+              "x": 200
+            }
+          ],
+          "x_field": "horizon_ms"
+        }
+      ],
+      "paper_setting": {
+        "x": 100,
+        "source_line": 282,
+        "interpretation": "explicit value in paper正文",
+        "style": "point_rings",
+        "highlights": [
+          {
+            "method": "main",
+            "condition": "C00",
+            "size_pt": 5.5
+          }
+        ]
+      }
+    },
+    {
+      "caption": "(c) Delay",
+      "xlabel": "Label delay\nthreshold (ms)",
+      "filters": {
+        "group": "main"
+      },
+      "xlim": [
+        1.25,
+        11.25
+      ],
+      "xticks": [
+        2.5,
+        5,
+        10
+      ],
+      "xticklabels": [
+        "2.5",
+        "5.0",
+        "10.0"
+      ],
+      "ylim": [
+        -45,
+        50
+      ],
+      "yticks": [
+        -40,
+        -20,
+        0,
+        20,
+        40
+      ],
+      "series": [
+        {
+          "method": "main",
+          "points": [
+            {
+              "condition": "C07",
+              "x": 2.5
+            },
+            {
+              "condition": "C00",
+              "x": 5
+            },
+            {
+              "condition": "C08",
+              "x": 10
+            }
+          ],
+          "x_field": "delay_ms"
+        }
+      ],
+      "paper_setting": {
+        "x": 5,
+        "source_line": 226,
+        "interpretation": "explicit value in paper正文",
+        "style": "point_rings",
+        "highlights": [
+          {
+            "method": "main",
+            "condition": "C00",
+            "size_pt": 5.5
+          }
+        ]
+      }
+    },
+    {
+      "caption": "(d) Freshness",
+      "xlabel": "Validity scale /\ndiscount disabled",
+      "xlim": [
+        -0.45,
+        3.45
+      ],
+      "xticks": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "xticklabels": [
+        "0.5",
+        "1",
+        "2",
+        "off"
+      ],
+      "ylim": [
+        -45,
+        50
+      ],
+      "yticks": [
+        -40,
+        -20,
+        0,
+        20,
+        40
+      ],
+      "series": [
+        {
+          "method": "main",
+          "filters": {
+            "group": "main"
+          },
+          "points": [
+            {
+              "condition": "C11",
+              "x": -0.08
+            },
+            {
+              "condition": "C00",
+              "x": 0.92
+            },
+            {
+              "condition": "C12",
+              "x": 1.92
+            },
+            {
+              "condition": "C13",
+              "x": 2.92
+            }
+          ]
+        },
+        {
+          "method": "stress",
+          "filters": {
+            "group": "stress"
+          },
+          "seed_offset_pt": -5,
+          "points": [
+            {
+              "condition": "C15",
+              "x": 0.08
+            },
+            {
+              "condition": "C14",
+              "x": 1.08
+            },
+            {
+              "condition": "C16",
+              "x": 2.08
+            },
+            {
+              "condition": "C17",
+              "x": 3.08
+            }
+          ]
+        }
+      ],
+      "paper_setting": {
+        "x": 1,
+        "source_line": 374,
+        "interpretation": "scale = 1 means the unscaled exponential freshness rule",
+        "style": "point_rings",
+        "highlights": [
+          {
+            "method": "main",
+            "condition": "C00",
+            "size_pt": 5.5
+          },
+          {
+            "method": "stress",
+            "condition": "C14",
+            "size_pt": 5.5
+          }
+        ]
+      }
+    }
+  ],
+  "source_audit": {
+    "protocol_path": "results/revision_round2/r2_r05c02_dqi_sensitivity_v2/resolved_protocol.json",
+    "runs_dir": "results/revision_round2/r2_r05c02_dqi_sensitivity_v2/rl_runs",
+    "baseline_condition": "B00",
+    "episode_metric": "goodput_mbps",
+    "full_column": "full_goodput_mbps",
+    "baseline_column": "baseline_goodput_mbps"
+  },
+  "show_seed_ranges": false,
+  "geometry_bp": {
+    "bottom_bp": 50,
+    "top_bp": 45
+  },
+  "read_only_references": [
+    "D:/Publishingpaper/Master_2ndpoint/VT-2026-02444-MaJor-Revision/main.tex"
+  ],
+  "show_seed_points": false,
+  "show_seed_labels": false
+}

@@ -1,0 +1,23 @@
+{
+  "version": "r2c3_dyna_esn_sample_controls_v3_20261018",
+  "v2_signature": "4b270189924815bbda06dcc851743b4351361a476d9805b69f8d9afaaf24e8a7",
+  "v2_audit": "revision_round2/review_comments/action_plans/r2c3_dyna_esn/execution/v2_full_completion_20261018_audit.json",
+  "result_root": "results/revision_round2/r2c3_dyna_esn_sample_controls_v3",
+  "preflight_root": "tmp/r2c3_dyna_esn_sample_controls_v3_preflight_release_final_20261018",
+  "training_seeds": [31, 37],
+  "training_slots": 5000,
+  "training_trace_split": "v2_short_train",
+  "branches": ["real_only", "semantic", "random_equal"],
+  "evaluation_at": [0, 2500, 5000],
+  "evaluation_trace_seeds": [958101, 958103],
+  "evaluation_warmup_slots": 500,
+  "evaluation_scored_slots": 1500,
+  "probe_stride": 10,
+  "behavior": "frozen_initial_q_epsilon_greedy_original_schedule",
+  "q_budget": "same_real_minibatches_and_adam_steps_add_equal_model_rows",
+  "rng_stream_tags": {"model": 3101, "q_batches": 3102, "selector": 3103},
+  "preflight": {"seed": 951001, "training_slots": 500, "evaluation_slots": 128, "evaluation_warmup_slots": 32},
+  "resources": {"minimum_available_memory_mib": 900, "minimum_free_disk_mib": 512, "maximum_run_disk_mib": 256, "maximum_rss_mib": 1800, "rss_sample_seconds": 0.02},
+  "paper_table_writeback": false,
+  "interpretation": "common-data off-policy attribution; not directly ranked against v2 or historical paper rows"
+}

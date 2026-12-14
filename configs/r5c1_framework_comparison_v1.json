@@ -1,0 +1,7 @@
+{
+  "schema": "r5c1_framework_runtime_v1",
+  "contract_sha256": "5c66cb76aa422425bed89de832e4e012b07f1900e897b6c1e4484fffd8eaa437",
+  "plan_sha256": "d32e7f47a707ad43f5adcd33344aab6602ff4aa72dd842039d54b69d47ff4e20",
+  "formal_root": "results/revision_round2/r5c1_framework_comparison_v1",
+  "technical_root": "tmp/r5c1_framework_comparison_v1_preflight"
+}

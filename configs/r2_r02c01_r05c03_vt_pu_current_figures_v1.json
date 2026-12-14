@@ -1,0 +1,33 @@
+{
+  "version": "vt_pu_current_figures_v1",
+  "output_root": "results/revision_round2/r2_r02c01_r05c03_vt_pu_current_figures_v1",
+  "policy_seeds": [1, 3, 5],
+  "evaluation_seeds": [860101, 860102, 860103, 860104, 860105, 860106, 860107, 860108, 860109, 860110, 860111, 860112, 860113, 860114, 860115, 860116, 860117, 860118, 860119, 860120, 860121, 860122, 860123, 860124, 860125],
+  "development_seeds": [860101, 860113, 860125],
+  "margin_multipliers": [1, 2, 4],
+  "warmup_slots": 500,
+  "scored_slots": 5000,
+  "service_min_bits": 3200,
+  "bootstrap_seed": 20261015,
+  "bootstrap_draws": 10000,
+  "workers": 3,
+  "points": [
+    {"point_id":"reference_60_x1","source_condition":"reference_60","factor":1},
+    {"point_id":"gain_bias_minus6_db","source_condition":"gain_bias_minus6_db","factor":1},
+    {"point_id":"gain_bias_minus3_db","source_condition":"gain_bias_minus3_db","factor":1},
+    {"point_id":"gain_bias_plus3_db","source_condition":"gain_bias_plus3_db","factor":1},
+    {"point_id":"gain_bias_plus6_db","source_condition":"gain_bias_plus6_db","factor":1},
+    {"point_id":"position_sigma_5_m","source_condition":"position_sigma_5_m","factor":1},
+    {"point_id":"position_sigma_20_m","source_condition":"position_sigma_20_m","factor":1},
+    {"point_id":"reference_60_x2","source_condition":"reference_60","factor":2},
+    {"point_id":"reference_60_x4","source_condition":"reference_60","factor":4},
+    {"point_id":"joint_60_x1","source_condition":"joint_margin_2","factor":1},
+    {"point_id":"joint_60_x2","source_condition":"joint_margin_2","factor":2},
+    {"point_id":"joint_60_x4","source_condition":"joint_margin_2","factor":4},
+    {"point_id":"joint_120_x1","source_condition":"high120_joint_margin_2","factor":1},
+    {"point_id":"joint_120_x2","source_condition":"high120_joint_margin_2","factor":2},
+    {"point_id":"joint_120_x4","source_condition":"high120_joint_margin_2","factor":4}
+  ],
+  "policy_source": "retained Reference-trained T_service_3200b, final 30000 steps; augmentation rejected",
+  "calibration_parameter_hash": "f820d44c50a71bfc7fb3b2811b4ca4b7aeee08a399cbc39d063bcd9b5e3c978c"
+}

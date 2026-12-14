@@ -1,0 +1,528 @@
+{
+  "protocol_version": "r5c5_v1",
+  "contract_version": "0.10",
+  "execution_scope": "formal",
+  "output_root": "results/revision_round2/r2_r05c05_scalability_v1_stackscan",
+  "slot_us": 1000,
+  "agents": [
+    "proposed_esn_ddqn",
+    "ddqn_no_esn"
+  ],
+  "rl_seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "schema_version": "r5c5_state_v1",
+  "dqi_channels": [
+    10,
+    15,
+    20,
+    30,
+    40,
+    45
+  ],
+  "input_branches": {
+    "nominal": {
+      "period_us": 1000,
+      "source": "paper_causal_measurements",
+      "scope": "predictor_reference_only",
+      "acquisition_transport": "unspecified"
+    },
+    "stress": {
+      "period_us": 10000,
+      "source": "explicit_vt_telemetry",
+      "scope": "existing_rl_and_stack_scan",
+      "acquisition_transport": "encoded_shared_fifo"
+    }
+  },
+  "physics": {
+    "spec_version": "3GPP TR38.901 v18.1.0 Release18 (2026-02)",
+    "standard_url": "https://www.etsi.org/deliver/etsi_tr/138900_138999/138901/18.01.00_60/tr_138901v180100p.pdf",
+    "pathloss": "UMi_LOS_Table7.4.1-1",
+    "carrier_hz": 5900000000.0,
+    "bs_position_m": [
+      0.0,
+      0.0,
+      10.0
+    ],
+    "vt_height_m": 1.5,
+    "initial_x_range_m": [
+      -150.0,
+      150.0
+    ],
+    "road_y_m": 20.0,
+    "speed_kmh": 60.0,
+    "reference_max_speed_kmh": 120.0,
+    "direction_mode": "alternating",
+    "pu_receiver_x_range_m": [
+      -200.0,
+      200.0
+    ],
+    "pu_receiver_y_m": -30.0,
+    "pu_receiver_height_m": 10.0,
+    "pu_transmitter_offset_m": [
+      100.0,
+      -30.0,
+      0.0
+    ],
+    "bandwidth_mhz": [
+      5.0,
+      10.0,
+      20.0
+    ],
+    "p_max_mw": 1.0,
+    "p_ref_mw": 1.0,
+    "thermal_noise_dbm_hz": -174.0,
+    "receiver_noise_figure_db": 9.0,
+    "rician_k_db": 3.0,
+    "shadow_sigma_db": 4.0,
+    "shadow_correlation_distance_m": 10.0,
+    "fading_temporal_model": "complex_gaussian_ar1_J0_one_step",
+    "pu_tx_power_mw": 1.0,
+    "pu_desired_rx_power_dbm": -80.0,
+    "pu_tolerance_dbm": -100.0,
+    "cam_update_slots": 100,
+    "cap_update_slots": 10,
+    "protection_margin": 2.0,
+    "underlay_ceiling_fraction": 1.0,
+    "report_probability": 1.0,
+    "position_error_std_m": 0.0,
+    "estimated_gain_bias_db": 0.0,
+    "additional_report_delay_slots": 0
+  },
+  "regimes": {
+    "competitive": {
+      "p01": 0.2,
+      "p10": 0.2,
+      "arrival_probability": 0.5
+    },
+    "abundant": {
+      "p01": 0.1,
+      "p10": 0.3,
+      "arrival_probability": 0.2
+    }
+  },
+  "traffic_family": "fixed_markov",
+  "sensing": {
+    "pd": 0.9,
+    "pfa": 0.1
+  },
+  "packets": {
+    "size_bits": 32000,
+    "queue_capacity": 10,
+    "overflow_policy": "drop_new_arrival"
+  },
+  "reward": {
+    "service": 1.0,
+    "drop": 1.0,
+    "contention": 0.25,
+    "violation": 2.0,
+    "queue": 0.05,
+    "clip": [
+      -3.0,
+      2.0
+    ]
+  },
+  "mask": {
+    "sensing_idle_min": 0.5,
+    "normalized_cap_min": 0.2,
+    "theta_hard_threshold": null,
+    "dqi_hard_threshold": null
+  },
+  "switching": {
+    "dwell_slots": 0,
+    "blackout_slots": 0
+  },
+  "reports": {
+    "telemetry_period_us": 10000,
+    "cam_period_us": 100000,
+    "sample_offset_slots": -1,
+    "initial_position_registered": true,
+    "initial_telemetry_available": false
+  },
+  "history": {
+    "grid_us": 1000,
+    "steps": 200,
+    "hold": "causal_received_and_computed",
+    "late_rewrite": false,
+    "missing_snr_rss_rho": 0.0,
+    "bandwidth_known": true
+  },
+  "dqi_target": {
+    "label_vehicles": 15,
+    "vehicle_quantile": 0.1,
+    "time_quantile": 0.1,
+    "horizon_slots": 100,
+    "delay_max_ms": 5.0,
+    "delay_beta_ms": 2.0,
+    "reference_quantile": 0.95,
+    "quantile_method": "linear"
+  },
+  "label_data": {
+    "slots": 50000,
+    "future_slots": 100,
+    "stride": 10,
+    "split_seeds": {
+      "train": [
+        1001,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006,
+        1007,
+        1008,
+        1009,
+        1010,
+        1011,
+        1012,
+        1013,
+        1014,
+        1015,
+        1016,
+        1017,
+        1018,
+        1019,
+        1020
+      ],
+      "val": [
+        2001,
+        2002,
+        2003,
+        2004,
+        2005
+      ],
+      "test": [
+        3001,
+        3002,
+        3003,
+        3004,
+        3005
+      ]
+    }
+  },
+  "predictor_recipe": {
+    "hidden_size": 128,
+    "attention_size": 128,
+    "num_layers": 1,
+    "dropout": 0.1,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "weight_decay": 1e-05,
+    "epochs": 40,
+    "patience": 8,
+    "gradient_clip": 5.0,
+    "seed": 20260710,
+    "loss": "mse",
+    "rank_loss_weight": 0.0,
+    "online_batch_size": 1,
+    "reuse_legacy_t00_weights": false
+  },
+  "occupancy": {
+    "model_path": "models/attention_lstm_bs_occupancy_h1.pt",
+    "metadata_path": "models/attention_lstm_bs_occupancy_h1.meta.json",
+    "expected_sha256": "c0d645858adf54bdcd04b9c0956629a9b11968a60013ff7d21ec5d8381cb7732",
+    "history_slots": 50,
+    "horizon_slots": 1,
+    "period_us": 10000,
+    "input_source": "bs_true_idle_history",
+    "online_batch": "M"
+  },
+  "occupancy_training": {
+    "deployment_source": "matched_fixed_markov",
+    "regimes": [
+      "competitive",
+      "abundant"
+    ],
+    "training_channels": 10,
+    "history_slots": 50,
+    "horizon_slots": 1,
+    "stride": 10,
+    "hidden_size": 64,
+    "attention_size": 64,
+    "num_layers": 1,
+    "dropout": 0.1,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "weight_decay": 1e-05,
+    "loss": "binary_cross_entropy",
+    "gradient_clip": 5.0,
+    "seed": 20261014,
+    "epochs": 40,
+    "patience": 8,
+    "formal_slots": 50000,
+    "pilot_slots": 4000,
+    "pilot_epochs": 12,
+    "split_seeds": {
+      "train": [
+        41001,
+        41002,
+        41003,
+        41004,
+        41005,
+        41006,
+        41007,
+        41008,
+        41009,
+        41010,
+        41011,
+        41012,
+        41013,
+        41014,
+        41015,
+        41016,
+        41017,
+        41018,
+        41019,
+        41020
+      ],
+      "val": [
+        42001,
+        42002,
+        42003,
+        42004,
+        42005
+      ],
+      "test": [
+        43001,
+        43002,
+        43003,
+        43004,
+        43005
+      ]
+    },
+    "pilot_seed_counts": {
+      "train": 2,
+      "val": 1,
+      "test": 1
+    },
+    "model_selection": "validation_brier_only"
+  },
+  "freshness": {
+    "period_us": 10000,
+    "minimum_ms": 100.0,
+    "maximum_ms": 1000.0,
+    "rule": "exp",
+    "age_origin": "forecast_origin",
+    "rho_source": "encoded_completed_history_rho"
+  },
+  "messages": {
+    "byte_order": "little",
+    "float_bits": 32,
+    "header_bits": {
+      "type": 16,
+      "sequence": 32,
+      "timestamp": 32,
+      "sender_id": 16
+    },
+    "timestamp_unit": "us",
+    "telemetry_fields": [
+      "snr",
+      "rss",
+      "doppler"
+    ],
+    "telemetry_valid_bits_per_channel": 1,
+    "cam_position_fields": 3,
+    "dqi_fields": [
+      "raw",
+      "rho"
+    ],
+    "theta_fields": 1,
+    "cap_fields_per_vehicle_channel": 1,
+    "ack_modeled": false
+  },
+  "control_link": {
+    "rate_bps": 25000000,
+    "propagation_model": "geometry_distance_over_c",
+    "speed_of_light_mps": 299792458,
+    "propagation_rounding": "ceil_us",
+    "broadcast_propagation": "farthest_recipient_at_tx_start",
+    "stack_delay_us": 0,
+    "stack_delay_placement": "after_tx_end_per_message_both_directions",
+    "stack_delay_occupies_link": false,
+    "stack_delay_includes_rx_compute": false,
+    "discipline": "shared_uplink_downlink_fifo",
+    "backlog": "unbounded_finite_horizon"
+  },
+  "stack_delay_scan": {
+    "values_us": [
+      0,
+      100,
+      500,
+      1000,
+      5000,
+      10000
+    ],
+    "conditions": [
+      "S04",
+      "S06"
+    ],
+    "policy_source": "S02",
+    "mode": "frozen_policy_evaluation_only",
+    "retrain_predictor": false,
+    "retrain_policy": false,
+    "paired_physics_and_eval_seeds": true
+  },
+  "workers": {
+    "server": "single_nonpreemptive_fifo",
+    "server_pending_per_component": 1,
+    "pending_replace": "latest_without_reordering",
+    "vt": "independent_nonpreemptive_fifo",
+    "server_same_tick_order": [
+      "cap",
+      "dqi",
+      "occupancy"
+    ],
+    "budget_statistic": "p95_full_work_package",
+    "duration_rounding": "ceil_us",
+    "missed_decision": "discard_output_keep_cpu_until_finish"
+  },
+  "mac": {
+    "cw_min": 4,
+    "cw_max": 32,
+    "maximum_attempts_per_cycle": 5,
+    "retry_scope": "mac_cycle",
+    "countdown": "full_skipped_slots_only",
+    "collision": "all_same_channel_requests_fail",
+    "success": "grant_closes_cycle",
+    "gate": "latest_eligible_projected_finish",
+    "completion_at_deadline_eligible": false
+  },
+  "rl_common": {
+    "double_q": true,
+    "gamma": 0.97,
+    "batch_size": 128,
+    "replay_capacity": 100000,
+    "warmup_transitions": 64,
+    "update_every_slots": 4,
+    "target_update_every_slots": 200,
+    "epsilon_start": 0.25,
+    "epsilon_end": 0.02,
+    "epsilon_decay_slots": 10000,
+    "loss": "huber",
+    "huber_beta": 1.0,
+    "gradient_clip_norm": 5.0,
+    "optimizer": "adam",
+    "adam_betas": [
+      0.9,
+      0.999
+    ],
+    "adam_eps": 1e-08,
+    "weight_decay": 0.0
+  },
+  "agent_settings": {
+    "proposed_esn_ddqn": {
+      "learning_rate": 0.003,
+      "q_head": "linear",
+      "reservoir_size": 128,
+      "reservoir_leak": 0.35,
+      "reservoir_radius": 0.85,
+      "input_init": "normal_std_inverse_sqrt_state_dim",
+      "recurrent_init_std": 0.08,
+      "radius_power_iterations": 24
+    },
+    "ddqn_no_esn": {
+      "learning_rate": 0.001,
+      "q_head": "mlp",
+      "hidden_dims": [
+        128,
+        128
+      ],
+      "activation": "relu"
+    }
+  },
+  "rl_budget": {
+    "train_slots": 30000,
+    "warmup_slots": 1000,
+    "scored_slots": 5000,
+    "eval_episodes": 5,
+    "eval_seed_base": 600000,
+    "eval_seed_stride": 100
+  },
+  "pilot_budget": {
+    "label_slots": 4000,
+    "label_future_slots": 100,
+    "split_seed_counts": {
+      "train": 2,
+      "val": 1,
+      "test": 1
+    },
+    "epochs": 2,
+    "rl_train_slots": 1000,
+    "warmup_slots": 1000,
+    "scored_slots": 500,
+    "eval_episodes": 1,
+    "rl_seeds": [
+      1
+    ]
+  },
+  "profiling": {
+    "rounds": 3,
+    "warmup_calls": 50,
+    "measured_calls": 1000,
+    "local_online_batch": 1,
+    "dqi_online_batch": 1,
+    "occupancy_online_batch": "M",
+    "budget_drift_limit": 0.2,
+    "input_states": [
+      "ready",
+      "backoff",
+      "no_cap"
+    ],
+    "gpu_synchronize": true,
+    "memory_separate_process": true,
+    "rss_sample_interval_ms": 10
+  },
+  "timing": {
+    "deployment_learning": "offline_only",
+    "inference_enters_simulated_e2e": true,
+    "optimizer_updates_enter_simulated_e2e": false,
+    "rl_training_scope": "initialized_training_loop_including_inference_environment_learning_progress_io",
+    "training_excludes": [
+      "data_preparation",
+      "model_initialization",
+      "final_evaluation",
+      "checkpoint_save"
+    ],
+    "inference_scope": "observation_mask_esn_update_q_forward_action_selection",
+    "training_sync_stage_endpoints": true,
+    "gradient_step_profile": "optional_separate_copy_not_each_formal_update",
+    "e2e_start": "cycle_first_decision_release",
+    "e2e_end": "cycle_first_grant_data_start",
+    "decision_deadline_us": 1000,
+    "access_timeout_us": 10000
+  },
+  "execution": {
+    "device_requests": {
+      "training": "auto",
+      "server": "auto",
+      "local": "cpu"
+    },
+    "cpu_threads": {
+      "training": 4,
+      "server": 4,
+      "local": 1
+    },
+    "concurrent_training_tasks": 1,
+    "resume_level": "task",
+    "no_implicit_device_fallback": true,
+    "formal_compute_budget_required_before_rl": true
+  },
+  "storage": {
+    "physics_mode": "stateful_chunked_required",
+    "chunk_slots": 256,
+    "preserve_full_raw_physics": false,
+    "persist_features_labels": true,
+    "disk_reserve_bytes": 68719476736,
+    "ram_reserve_bytes": 536870912,
+    "working_set_estimate_bytes_per_link_slot": 512,
+    "estimate_not_measurement": true,
+    "result_mode": "metrics",
+    "diagnostic_mode": "full_debug",
+    "numeric_dtype": "int64",
+    "sample_retention": "exact"
+  }
+}

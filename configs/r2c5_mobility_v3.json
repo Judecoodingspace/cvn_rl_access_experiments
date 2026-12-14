@@ -1,0 +1,14 @@
+{
+  "version": "r2c5_mobility_v3",
+  "contract": "revision_round2/review_comments/action_plans/r2c5_mobility/design/experiment_contract_v3_four_methods_20261018.json",
+  "output_root": "results/revision_round2/r2c5_mobility_vtpu_aligned_v3_four_methods",
+  "preflight_root": "tmp/r2c5_mobility_v3_preflight_20261018",
+  "release": "revision_round2/review_comments/action_plans/r2c5_mobility/execution/preflight_release_v3_20261018.json",
+  "device": "cuda",
+  "torch_threads": 4,
+  "blas_threads": 1,
+  "workers": 1,
+  "checkpoint_slots": 5000,
+  "progress_slots": 500,
+  "formal_training_slots": 30000
+}

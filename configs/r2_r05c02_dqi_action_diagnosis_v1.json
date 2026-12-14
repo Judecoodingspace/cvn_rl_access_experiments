@@ -1,0 +1,10 @@
+{
+  "version": "r5c2_dqi_action_diagnosis_v1",
+  "source_config": "configs/r2_r05c02_dqi_utility_gate_v1.json",
+  "output_root": "results/revision_round2/r2_r05c02_dqi_action_diagnosis_v1",
+  "trace_seeds": [830101, 830113, 830125],
+  "probe_groups": ["F", "O"],
+  "neutral_dqi": 0.5,
+  "warmup_slots": 500,
+  "scored_slots": 5000
+}

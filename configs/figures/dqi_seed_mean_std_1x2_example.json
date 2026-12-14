@@ -1,0 +1,145 @@
+{
+  "layout": [
+    1,
+    2
+  ],
+  "output": "tmp/figure_checks/seed_mean_std_1x2/dqi_seed_mean_std_1x2_example.pdf",
+  "check_dir": "tmp/figure_checks/seed_mean_std_1x2",
+  "mode": "mean_std",
+  "datasets": {
+    "values": {
+      "path": "results/revision_round2/r2_r05c02_dqi_sensitivity_reference_v1/all_paired_seed_results.csv",
+      "required_fields": [
+        "condition_id",
+        "seed",
+        "gain_mbps",
+        "group",
+        "full_goodput_mbps",
+        "baseline_goodput_mbps"
+      ],
+      "unique_keys": [
+        "condition_id",
+        "seed"
+      ],
+      "row_semantics": "One matched-seed gain of five-episode system-goodput means; not individual episodes"
+    }
+  },
+  "fields": {
+    "condition": "condition_id",
+    "seed": "seed",
+    "value": "gain_mbps"
+  },
+  "metric": {
+    "input_scope": "system_total",
+    "display_scope": "system_total",
+    "unit": "Mbps",
+    "ylabel": "System goodput gain\nFull - Prediction-only (Mbps)",
+    "definition": "Explicit mean and sample SD (ddof=1) across existing per-seed paired gains"
+  },
+  "methods": {
+    "main": {
+      "label": "Main update = 10 ms",
+      "color": "blue",
+      "marker": "o"
+    }
+  },
+  "method_order": [
+    "main"
+  ],
+  "legend_columns": 1,
+  "footer": "Configuration example: paired seed means and sample standard deviation.\nEach seed already contains an episode mean; SD is not CI.",
+  "panels": [
+    {
+      "caption": "(a) Horizon",
+      "xlabel": "Future horizon (ms)",
+      "filters": {
+        "group": "main"
+      },
+      "xlim": [
+        25,
+        225
+      ],
+      "xticks": [
+        50,
+        100,
+        200
+      ],
+      "ylim": [
+        -45,
+        50
+      ],
+      "yticks": [
+        -40,
+        -20,
+        0,
+        20,
+        40
+      ],
+      "series": [
+        {
+          "method": "main",
+          "filters": {
+            "condition_id": [
+              "C05",
+              "C00",
+              "C06"
+            ]
+          },
+          "x_field": "horizon_ms"
+        }
+      ]
+    },
+    {
+      "caption": "(b) Delay",
+      "xlabel": "Label delay\nthreshold (ms)",
+      "filters": {
+        "group": "main"
+      },
+      "xlim": [
+        1.25,
+        11.25
+      ],
+      "xticks": [
+        2.5,
+        5,
+        10
+      ],
+      "xticklabels": [
+        "2.5",
+        "5.0",
+        "10.0"
+      ],
+      "ylim": [
+        -45,
+        50
+      ],
+      "yticks": [
+        -40,
+        -20,
+        0,
+        20,
+        40
+      ],
+      "series": [
+        {
+          "method": "main",
+          "filters": {
+            "condition_id": [
+              "C07",
+              "C00",
+              "C08"
+            ]
+          },
+          "x_field": "delay_ms"
+        }
+      ]
+    }
+  ],
+  "expected_seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ]
+}

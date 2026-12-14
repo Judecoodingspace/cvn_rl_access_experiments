@@ -1,0 +1,27 @@
+{
+  "version": "vt_pu_augmentation_v1",
+  "output_root": "results/revision_round2/r2_r02c01_r05c03_vt_pu_augmentation_v1",
+  "policy_seeds": [1, 3, 5],
+  "training_trace_seeds": [894101, 894102, 894103, 894104, 894105, 894106],
+  "augmentation_schedule": {
+    "1": ["joint_margin_2", "reference_60", "joint_margin_2", "reference_60", "joint_margin_2", "reference_60"],
+    "3": ["reference_60", "joint_margin_2", "reference_60", "joint_margin_2", "reference_60", "joint_margin_2"],
+    "5": ["joint_margin_2", "reference_60", "reference_60", "joint_margin_2", "joint_margin_2", "reference_60"]
+  },
+  "training_slots": 30000,
+  "episode_slots": 5000,
+  "pilot_training_slots": 10000,
+  "evaluation_seeds": [860101, 860113, 860125],
+  "condition_ids": ["reference_60", "joint_margin_2"],
+  "service_min_bits": 3200,
+  "warmup_slots": 500,
+  "scored_slots": 5000,
+  "checkpoint_every": 5000,
+  "log_every": 1000,
+  "device": "cuda",
+  "torch_threads": 4,
+  "calibration_parameter_hash": "f820d44c50a71bfc7fb3b2811b4ca4b7aeee08a399cbc39d063bcd9b5e3c978c",
+  "target_pu_access_rate": 0.01,
+  "target_plr": 0.16066970545218565,
+  "authorization": "Author approved matched-budget error-augmentation training and difficult-vehicle diagnostics, retaining protection/admission rules. Long formal jobs remain manually launched."
+}

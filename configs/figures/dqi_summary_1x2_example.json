@@ -1,0 +1,29 @@
+{
+  "layout": [1, 2],
+  "output": "tmp/figure_checks/summary_1x2/dqi_summary_1x2_example.pdf",
+  "check_dir": "tmp/figure_checks/summary_1x2",
+  "mode": "summary",
+  "datasets": {
+    "values": {
+      "path": "results/revision_round2/r2_r05c02_dqi_sensitivity_v2/tables/paired_effects.csv",
+      "required_fields": ["condition_id", "group", "horizon_ms", "delay_ms", "delta_g_dqi", "low95", "high95"],
+      "unique_keys": ["condition_id"],
+      "row_semantics": "Already aggregated paired seed mean with stored 95% bootstrap interval; no re-aggregation"
+    }
+  },
+  "fields": {"condition": "condition_id", "value": "delta_g_dqi", "low": "low95", "high": "high95"},
+  "metric": {"input_scope": "system_total", "display_scope": "system_total", "unit": "Mbps", "ylabel": "System goodput gain\nFull - Prediction-only (Mbps)", "definition": "Existing five-seed mean of matched paired gains and precomputed bootstrap CI"},
+  "methods": {"main": {"label": "Main update = 10 ms", "color": "blue", "marker": "o"}},
+  "method_order": ["main"],
+  "legend_columns": 1,
+  "footer": "Configuration example: existing paired means and 95% bootstrap CI.\nIntervals are read directly from the experiment table.",
+  "panels": [
+    {"caption": "(a) Horizon", "xlabel": "Future horizon (ms)", "filters": {"group": "main"},
+     "xlim": [25, 225], "xticks": [50, 100, 200], "ylim": [-25, 30], "yticks": [-20, -10, 0, 10, 20, 30],
+     "series": [{"method": "main", "filters": {"condition_id": ["C05", "C00", "C06"]}, "x_field": "horizon_ms"}]},
+    {"caption": "(b) Delay", "xlabel": "Label delay\nthreshold (ms)", "filters": {"group": "main"},
+     "xlim": [1.25, 11.25], "xticks": [2.5, 5, 10], "xticklabels": ["2.5", "5.0", "10.0"],
+     "ylim": [-25, 30], "yticks": [-20, -10, 0, 10, 20, 30],
+     "series": [{"method": "main", "filters": {"condition_id": ["C07", "C00", "C08"]}, "x_field": "delay_ms"}]}
+  ]
+}

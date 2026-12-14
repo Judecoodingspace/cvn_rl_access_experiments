@@ -1,0 +1,14 @@
+{
+  "contract": "revision_round2/review_comments/action_plans/r5c4_ood/design/experiment_contract_review_v2_20261018.json",
+  "acceptance": "revision_round2/review_comments/action_plans/r5c4_ood/design/contract_v2_acceptance_20261019.json",
+  "output_root": "results/revision_round2/r5c4_predictor_ood_v2",
+  "preflight_root": "tmp/r5c4_predictor_ood_v2_preflight_20261019",
+  "release": "revision_round2/review_comments/action_plans/r5c4_ood/execution/preflight_release_v2_20261019.json",
+  "device": "cpu",
+  "torch_threads": 1,
+  "blas_threads": 1,
+  "batch_size": 128,
+  "max_output_mib": 512,
+  "max_rss_mib": 2048,
+  "min_free_disk_mib": 1024
+}

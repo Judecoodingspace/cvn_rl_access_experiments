@@ -1,0 +1,23 @@
+{
+  "version": "r2c3_dyna_esn_short_controls_v2_20261018",
+  "v1_signature": "48dfe75940dadfc0018aa5f4d161978d12cf632add7bc680c9c80835e6f538c0",
+  "result_root": "results/revision_round2/r2c3_dyna_esn_short_controls_v2",
+  "preflight_root": "tmp/r2c3_dyna_esn_short_controls_v2_preflight_release_20261018",
+  "training_seeds": [31, 37],
+  "training_slots": 5000,
+  "evaluation_at": [0, 2500, 5000],
+  "evaluation_trace_seeds": [947101, 947103],
+  "evaluation_warmup_slots": 500,
+  "evaluation_scored_slots": 1500,
+  "probe_stride": 10,
+  "variants": {
+    "v1_anchor": {"phase": "readout", "project_readouts": true, "observation_scaling": "sqrt_d", "semantic_guard": false},
+    "readout_free": {"phase": "readout", "project_readouts": false, "observation_scaling": "sqrt_d", "semantic_guard": false},
+    "units_only": {"phase": "normalization", "project_readouts": false, "observation_scaling": "units", "semantic_guard": false},
+    "mask_guard": {"phase": "semantics", "project_readouts": false, "observation_scaling": "sqrt_d", "semantic_guard": true}
+  },
+  "preflight": {"seed": 941001, "training_slots": 500, "evaluation_slots": 128, "evaluation_warmup_slots": 32},
+  "resources": {"minimum_available_memory_mib": 900, "minimum_free_disk_mib": 512, "maximum_run_disk_mib": 256, "maximum_rss_mib": 1800, "rss_sample_seconds": 0.02},
+  "paper_table_writeback": false,
+  "interpretation": "paired short-training development controls; not convergence or final ranking"
+}

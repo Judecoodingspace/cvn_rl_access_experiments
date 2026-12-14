@@ -1,0 +1,18 @@
+{
+  "version": "protocol_A_dual_nominal_RL_v1",
+  "input_config": "configs/r2_r05c02_dqi_snr_ar_A_v1.json",
+  "output_root": "results/revision_round2/r2_r05c02_dqi_snr_ar_A_dual_nominal_v1",
+  "backbones": ["proposed_esn_ddqn", "lstm_ddqn"],
+  "groups": ["F", "P"],
+  "policy_seeds": [1, 2, 3, 4, 5],
+  "train_slots": 30000,
+  "checkpoint_every": 1000,
+  "validation_episodes": 10,
+  "validation_slots": 1000,
+  "final_episodes": 5,
+  "final_slots": 5000,
+  "warmup_slots": 0,
+  "torch_threads": 4,
+  "research_evidence": true,
+  "scope": "dual-backbone C00/P nominal only; full sensitivity allocation pending"
+}

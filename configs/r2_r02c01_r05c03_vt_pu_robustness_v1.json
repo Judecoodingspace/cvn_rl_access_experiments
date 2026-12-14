@@ -1,0 +1,213 @@
+{
+  "version": "vt_pu_robustness_v1",
+  "output_root": "results/revision_round2/r2_r02c01_r05c03_vt_pu_robustness_v1",
+  "diagnostic_root": "results/revision_round2/r2_r05c02_training_diagnosis_v1",
+  "formal_root": "results/revision_round2/r2_r05c02_dqi_sensitivity_v2",
+  "policy_seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "evaluation_seeds": [
+    860101,
+    860102,
+    860103,
+    860104,
+    860105,
+    860106,
+    860107,
+    860108,
+    860109,
+    860110,
+    860111,
+    860112,
+    860113,
+    860114,
+    860115,
+    860116,
+    860117,
+    860118,
+    860119,
+    860120,
+    860121,
+    860122,
+    860123,
+    860124,
+    860125
+  ],
+  "pilot_seeds": [
+    881001,
+    881002
+  ],
+  "warmup_slots": 500,
+  "scored_slots": 5000,
+  "device": "cuda",
+  "torch_threads": 4,
+  "conditions": [
+    {
+      "condition_id": "reference_60",
+      "speed_kmh": 60,
+      "changes": {}
+    },
+    {
+      "condition_id": "gain_bias_minus6_db",
+      "speed_kmh": 60,
+      "changes": {
+        "estimated_gain_bias_db": -6
+      }
+    },
+    {
+      "condition_id": "gain_bias_minus3_db",
+      "speed_kmh": 60,
+      "changes": {
+        "estimated_gain_bias_db": -3
+      }
+    },
+    {
+      "condition_id": "gain_bias_plus3_db",
+      "speed_kmh": 60,
+      "changes": {
+        "estimated_gain_bias_db": 3
+      }
+    },
+    {
+      "condition_id": "gain_bias_plus6_db",
+      "speed_kmh": 60,
+      "changes": {
+        "estimated_gain_bias_db": 6
+      }
+    },
+    {
+      "condition_id": "position_sigma_5_m",
+      "speed_kmh": 60,
+      "changes": {
+        "position_error_std_m": 5
+      }
+    },
+    {
+      "condition_id": "position_sigma_20_m",
+      "speed_kmh": 60,
+      "changes": {
+        "position_error_std_m": 20
+      }
+    },
+    {
+      "condition_id": "report_delay_50_ms",
+      "speed_kmh": 60,
+      "changes": {
+        "additional_report_delay_slots": 50
+      }
+    },
+    {
+      "condition_id": "report_delay_100_ms",
+      "speed_kmh": 60,
+      "changes": {
+        "additional_report_delay_slots": 100
+      }
+    },
+    {
+      "condition_id": "vt_pu_shadow_sigma_6_db",
+      "speed_kmh": 60,
+      "changes": {
+        "vt_pu_link_override": {
+          "shadow_sigma_db": 6
+        }
+      }
+    },
+    {
+      "condition_id": "vt_pu_rayleigh",
+      "speed_kmh": 60,
+      "changes": {
+        "vt_pu_link_override": {
+          "small_scale_fading": "rayleigh"
+        }
+      }
+    },
+    {
+      "condition_id": "reference_margin_1",
+      "speed_kmh": 60,
+      "changes": {
+        "protection_margin": 1
+      }
+    },
+    {
+      "condition_id": "reference_margin_4",
+      "speed_kmh": 60,
+      "changes": {
+        "protection_margin": 4
+      }
+    },
+    {
+      "condition_id": "joint_margin_1",
+      "speed_kmh": 60,
+      "changes": {
+        "protection_margin": 1,
+        "position_error_std_m": 20,
+        "additional_report_delay_slots": 100,
+        "vt_pu_link_override": {
+          "shadow_sigma_db": 6,
+          "small_scale_fading": "rayleigh"
+        }
+      }
+    },
+    {
+      "condition_id": "joint_margin_2",
+      "speed_kmh": 60,
+      "changes": {
+        "protection_margin": 2,
+        "position_error_std_m": 20,
+        "additional_report_delay_slots": 100,
+        "vt_pu_link_override": {
+          "shadow_sigma_db": 6,
+          "small_scale_fading": "rayleigh"
+        }
+      }
+    },
+    {
+      "condition_id": "joint_margin_4",
+      "speed_kmh": 60,
+      "changes": {
+        "protection_margin": 4,
+        "position_error_std_m": 20,
+        "additional_report_delay_slots": 100,
+        "vt_pu_link_override": {
+          "shadow_sigma_db": 6,
+          "small_scale_fading": "rayleigh"
+        }
+      }
+    },
+    {
+      "condition_id": "high120_reference",
+      "speed_kmh": 120,
+      "changes": {}
+    },
+    {
+      "condition_id": "high120_joint_margin_2",
+      "speed_kmh": 120,
+      "changes": {
+        "protection_margin": 2,
+        "position_error_std_m": 20,
+        "additional_report_delay_slots": 100,
+        "vt_pu_link_override": {
+          "shadow_sigma_db": 6,
+          "small_scale_fading": "rayleigh"
+        }
+      }
+    },
+    {
+      "condition_id": "high120_joint_margin_4",
+      "speed_kmh": 120,
+      "changes": {
+        "protection_margin": 4,
+        "position_error_std_m": 20,
+        "additional_report_delay_slots": 100,
+        "vt_pu_link_override": {
+          "shadow_sigma_db": 6,
+          "small_scale_fading": "rayleigh"
+        }
+      }
+    }
+  ]
+}

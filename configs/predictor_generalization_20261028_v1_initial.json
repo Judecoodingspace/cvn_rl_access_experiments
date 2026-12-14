@@ -1,0 +1,60 @@
+{
+  "version": "predictor_generalization_20261028_v1",
+  "output_root": "results/predictor_generalization_20261028_v1",
+  "training_seeds": [1701, 1702, 1703],
+  "train_environment_seeds": [81281001,81281002,81281003,81281004,81281005,81281006,81281007,81281008,81281009,81281010,81281011,81281012,81281013,81281014,81281015,81281016,81281017,81281018],
+  "validation_environment_seeds": [81282001,81282002,81282003,81282004,81282005,81282006],
+  "confirmation_environment_seeds": [81284001,81284002,81284003,81284004,81284005,81284006,81284007,81284008,81284009,81284010],
+  "dqi_train_speeds": [30,60,120],
+  "dqi_confirmation": [
+    {"name":"covered_30","speed":30,"category":"covered_new_trajectory"},
+    {"name":"covered_60","speed":60,"category":"covered_new_trajectory"},
+    {"name":"covered_120","speed":120,"category":"covered_new_trajectory"},
+    {"name":"unseen_45","speed":45,"category":"unseen_interpolation"},
+    {"name":"unseen_90","speed":90,"category":"unseen_interpolation"},
+    {"name":"unseen_15","speed":15,"category":"unseen_extrapolation"},
+    {"name":"unseen_150","speed":150,"category":"unseen_extrapolation"},
+    {"name":"speed_switch","schedule":[[0,90],[1500,45],[3250,150]],"category":"unseen_nonstationary"}
+  ],
+  "occupancy_train": [
+    {"name":"periodic_50_20_5","family":"periodic","period":50,"busy":20,"jitter":5},
+    {"name":"periodic_40_10_2","family":"periodic","period":40,"busy":10,"jitter":2},
+    {"name":"periodic_80_32_8","family":"periodic","period":80,"busy":32,"jitter":8},
+    {"name":"periodic_50_35_5","family":"periodic","period":50,"busy":35,"jitter":5},
+    {"name":"periodic_60_36_3","family":"periodic","period":60,"busy":36,"jitter":3},
+    {"name":"periodic_100_40_5","family":"periodic","period":100,"busy":40,"jitter":5},
+    {"name":"markov_004_006","family":"markov","p01":0.04,"p10":0.06},
+    {"name":"markov_012_018","family":"markov","p01":0.12,"p10":0.18},
+    {"name":"markov_020_010","family":"markov","p01":0.20,"p10":0.10}
+  ],
+  "occupancy_confirmation": [
+    {"name":"covered_periodic_50","family":"periodic","period":50,"busy":20,"jitter":5,"category":"covered_new_trajectory"},
+    {"name":"covered_periodic_80","family":"periodic","period":80,"busy":32,"jitter":8,"category":"covered_new_trajectory"},
+    {"name":"covered_periodic_busy70","family":"periodic","period":50,"busy":35,"jitter":5,"category":"covered_new_trajectory"},
+    {"name":"covered_markov","family":"markov","p01":0.12,"p10":0.18,"category":"covered_new_trajectory"},
+    {"name":"unseen_periodic_70","family":"periodic","period":70,"busy":21,"jitter":7,"category":"seen_process_unseen_parameters"},
+    {"name":"unseen_periodic_110","family":"periodic","period":110,"busy":66,"jitter":11,"category":"seen_process_unseen_parameters"},
+    {"name":"unseen_markov_008_012","family":"markov","p01":0.08,"p10":0.12,"category":"seen_process_unseen_parameters"},
+    {"name":"unseen_markov_003_017","family":"markov","p01":0.03,"p10":0.17,"category":"seen_process_unseen_parameters"},
+    {"name":"unseen_semimarkov","family":"semimarkov","idle_durations":[12,28,55,90],"busy_durations":[8,19,37,65],"category":"unseen_process_family"},
+    {"name":"pu_switch","family":"switch","before":{"family":"periodic","period":50,"busy":20,"jitter":5},"after":{"family":"markov","p01":0.08,"p10":0.12},"change":2500,"category":"unseen_nonstationary"}
+  ],
+  "dqi_candidates": ["single_standard","single_bounded","mixed_standard","mixed_bounded"],
+  "occupancy_candidates": ["single_attention","mixed_attention","mixed_causal_readout"],
+  "epochs": {"dqi":30,"occupancy":30},
+  "batch_size": {"dqi":256,"occupancy":512},
+  "patience":8,
+  "learning_rate":0.001,
+  "selection":"lowest condition-balanced validation loss averaged across all three training seeds; representative seed lowest validation loss within selected family; no confirmation access before sealing",
+  "dqi_reference_mbps":0.7980265021324158,
+  "physical_scaling":"SNR/RSS train-only z-score; bandwidth divided by 20 MHz; coherence mapped as 2*rho-1; no test refit or clipping",
+  "uncertainty":"trajectory-paired differences for representative checkpoints; separately report all training seeds; never treat windows, channels or seed x trajectory as independent repeats",
+  "nonstationary_bins_ms":250,
+  "recovery_time_claim":false,
+  "sources": {
+    "dqi":"results/revision_round2/r2_r05c02_dqi_sensitivity_v2/models/T00/model.pt",
+    "dqi_preprocessing":"results/revision_round2/r2_r05c02_dqi_sensitivity_v2/data/preprocessing.json",
+    "occupancy":"models/attention_lstm_bs_occupancy_h1.pt",
+    "physics":"configs/r2_r05c02_dqi_sensitivity_v2.json"
+  }
+}

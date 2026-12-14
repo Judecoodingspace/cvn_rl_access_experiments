@@ -1,0 +1,61 @@
+{
+  "target_hash": "4c5bd7745f1892b7cb083389b53f9494e7a4934d0e3cbc13975be71662a38727",
+  "data_spec_hash": "881adbaf7103278bd225b3f45421340a896be97a22bbea426354fac688597778",
+  "preprocessing_hash": "f9603084f6efd8b650a47a50bf84eb0ac9b68f0f5137b4623980a29dffaae04b",
+  "recipe_hash": "7c205fcf4439ae6e4848e718f707b5e129e6e13509f3a6261b2e01b39a3ac938",
+  "version": "r5c2_v2",
+  "target_id": "T00",
+  "target_parameters": {
+    "target_id": "T00",
+    "qv": 0.1,
+    "qt": 0.1,
+    "horizon_ms": 100,
+    "delay_ms": 5
+  },
+  "r_ref_mbps": 0.7980265021324158,
+  "feature_names": [
+    "snr_q10_db",
+    "rss_q10_dbm",
+    "bandwidth_mhz",
+    "doppler_coherence"
+  ],
+  "history_slots": 200,
+  "recipe": {
+    "hidden_size": 128,
+    "num_layers": 1,
+    "attention_size": 128,
+    "dropout": 0.1,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "weight_decay": 1e-05,
+    "epochs": 40,
+    "patience": 8,
+    "gradient_clip": 5.0,
+    "seed": 20260710,
+    "loss": "mse",
+    "rank_loss_weight": 0.0,
+    "inference_batch_size": 128
+  },
+  "stage": "formal",
+  "model_sha256": "9da1ead7816f463cfc4a1be33102f9395e63c1b5c15ece77f7f4c0ad35cf0419",
+  "metrics": {
+    "train": {
+      "mse": 0.004975228561404431,
+      "listnet": 2.41214288965427,
+      "samples": 99620
+    },
+    "val": {
+      "mse": 0.005907504332786689,
+      "listnet": 2.4057921481022415,
+      "samples": 24905
+    },
+    "test": {
+      "mse": 0.006879787107799546,
+      "listnet": 2.400953783679741,
+      "samples": 24905
+    }
+  },
+  "optimization": "MSE only; ListNet evaluation only",
+  "input_anchor": "a=t-1; history a-199..a",
+  "wall_seconds": 134.7777202000143
+}

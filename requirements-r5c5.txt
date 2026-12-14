@@ -1,0 +1,4 @@
+# Additional R5-C5 hardware/native-RAM observation dependency.
+# Existing experiment dependencies remain in the project environment.
+psutil==7.2.2
+threadpoolctl==3.6.0

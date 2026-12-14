@@ -1,0 +1,21 @@
+{
+  "version": "r5c2_training_diagnosis_v1",
+  "formal_root": "results/revision_round2/r2_r05c02_dqi_sensitivity_v2",
+  "output_root": "results/revision_round2/r2_r05c02_training_diagnosis_v1",
+  "policy_seeds": [1, 2, 3, 4, 5],
+  "train_trace_seeds": [1, 2, 3, 4, 5],
+  "short_episode_seeds": [710101, 710102, 710103, 710104, 710105, 710106],
+  "validation_seeds": [820101, 820102, 820103, 820104, 820105],
+  "train_slots": 30000,
+  "short_episode_slots": 5000,
+  "checkpoint_every": 5000,
+  "log_every": 1000,
+  "evaluation_warmup_slots": 500,
+  "evaluation_scored_slots": 5000,
+  "cq_reference_quantile": 0.95,
+  "pilot_tasks": ["A_C00_p1_x1", "A_B00_p1_x1"],
+  "torch_threads": 4,
+  "device": "cuda",
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 20261011
+}
