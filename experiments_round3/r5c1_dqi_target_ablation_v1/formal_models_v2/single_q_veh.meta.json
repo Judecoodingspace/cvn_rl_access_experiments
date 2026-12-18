@@ -1,0 +1,29 @@
+{
+  "arm": "single_q_veh",
+  "identity_hash": "e7d599e64423b54f104653e6270d65ec5145300e09d3699802815084750dd63f",
+  "r_ref_mbps": 3.9162769317626953,
+  "recipe": {
+    "hidden_size": 128,
+    "num_layers": 1,
+    "attention_size": 128,
+    "dropout": 0.1,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "weight_decay": 1e-05,
+    "epochs": 40,
+    "patience": 8,
+    "gradient_clip": 5.0,
+    "seed": 20260710,
+    "loss": "mse",
+    "rank_loss_weight": 0.0,
+    "inference_batch_size": 128
+  },
+  "optimizer": "Adam",
+  "loader": "WindowDataset_v2",
+  "preprocessing_hash": "f9603084f6efd8b650a47a50bf84eb0ac9b68f0f5137b4623980a29dffaae04b",
+  "model_sha256": "756113d80f2fcee8e6d3d861bb81eac10467efdfcb085ee42613e22af3a4fbb2",
+  "best_val_mse": 0.002636335762931856,
+  "train_samples": 99620,
+  "val_samples": 24905,
+  "train_seconds": 239.7157961000048
+}

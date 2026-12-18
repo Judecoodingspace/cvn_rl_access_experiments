@@ -1,0 +1,59 @@
+{
+  "protocol_version": "r5c7_matched_protection_v2",
+  "mode": "formal",
+  "device": "cuda",
+  "policy_seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "eval_episodes_per_seed": 5,
+  "cal_seeds": [
+    780101,
+    780102,
+    780103,
+    780104
+  ],
+  "total_rows": 235,
+  "invariants_all_ok": true,
+  "matched_acceptance": {
+    "mixed_age_uncertainty": {
+      "age_service": "matched_util_anchor",
+      "fixed_service": "matched_util_valid",
+      "age_power0p2": "unmatched_sweep_only",
+      "fixed_power0p2": "unmatched_sweep_only"
+    },
+    "stale_block_gain_bias_minus6db": {
+      "age_service": "matched_util_anchor",
+      "fixed_service": "matched_util_valid",
+      "age_power0p2": "unmatched_sweep_only",
+      "fixed_power0p2": "unmatched_sweep_only"
+    }
+  },
+  "checkpoint_hashes": {
+    "service_3200b__s1": "8f450f4dc4499f16528aed4f6d9765f1d10eff12b03cf90370c8033acadf9446",
+    "service_3200b__s2": "284ad7ac9804cf26035fbe5ed456c0b01481993cbe3203d7754ebd885459b5b6",
+    "service_3200b__s3": "ee961fa869da3157f0cc564c78da5bda56081d96a13099c4cb3da2f3a3e774f2",
+    "service_3200b__s4": "28796351d4158b08e3d1868649283bad9594398715220b065c9fc6eff29ced61",
+    "service_3200b__s5": "9b6a4531df923ba01f435b7bbf87f3fa804cd41c85da2beab45d899ac037e359",
+    "power_0p2__s1": "0ee6e5565251c7324df97e791e7d6843763254a8cd914eb0b6c5a8651730e0ca",
+    "power_0p2__s2": "99d24ae0077624cc4e89d286d3cb4ecdcee9f264a4405f559c7b6b320465f27b",
+    "power_0p2__s3": "fd88dda9ea3f19c473e428bea2be57ea75df7c1d237510c3977e97d7a4ad003e",
+    "power_0p2__s4": "3fcf7974c2a3864e17bcc5f07c4409571cf0f1410b26b751fb89bb3d91081d56",
+    "power_0p2__s5": "61e2b2f993dc7700b387dd2203c69a5c47cd7946712842d4a17abfab78efd06e"
+  },
+  "train_times": {
+    "service_3200b__s1": 53.98110000003362,
+    "service_3200b__s2": 53.12371760001406,
+    "service_3200b__s3": 53.83965109998826,
+    "service_3200b__s4": 53.16912969999248,
+    "service_3200b__s5": 54.017638199962676,
+    "power_0p2__s1": 53.33070410002256,
+    "power_0p2__s2": 53.57568120001815,
+    "power_0p2__s3": 52.51592969999183,
+    "power_0p2__s4": 52.127653100003954,
+    "power_0p2__s5": 52.56488249998074
+  }
+}

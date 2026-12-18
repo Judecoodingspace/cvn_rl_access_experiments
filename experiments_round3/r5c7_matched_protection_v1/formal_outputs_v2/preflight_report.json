@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "protocol_version": "r5c7_matched_protection_v2",
+  "mode": "formal",
+  "policy_seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "train_trace_seeds": [
+    794101,
+    794102,
+    794103,
+    794104,
+    794105,
+    794106
+  ],
+  "match_cal_seeds": [
+    780101,
+    780102,
+    780103,
+    780104
+  ],
+  "n_eval_seeds": 25,
+  "eval_seed_range": [
+    700100,
+    700504
+  ],
+  "cqi_ref_mbps": 49.74780576532864,
+  "calibration_hash": "f820d44c50a71bfc7fb3b2811b4ca4b7aeee08a399cbc39d063bcd9b5e3c978c",
+  "fresh_margin_base": 11.859232487307075,
+  "stale_margin_base": 38.326860638566,
+  "acceptance_gates": {
+    "cal_rel_tol": 0.02,
+    "eval_mean_rel_tol": 0.1,
+    "eval_seed_rel_tol": 0.25,
+    "min_seed_ul_tx": 200
+  }
+}
