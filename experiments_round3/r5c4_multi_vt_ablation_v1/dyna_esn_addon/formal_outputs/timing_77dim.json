@@ -1,0 +1,85 @@
+{
+  "protocol": "single-thread CPU, 20 warm-up + 300 measured batches x 5 runs",
+  "reference_66dim_verified": {
+    "esn_ddqn": {
+      "inference": 28927,
+      "trainable": 4095,
+      "stored": 33022
+    },
+    "dyna_esn": {
+      "inference": 9664,
+      "trainable": 5632,
+      "stored": 24960
+    }
+  },
+  "configs": {
+    "N15_M10_d77": {
+      "proposed_esn_ddqn": {
+        "params": {
+          "obs_dim": 77,
+          "num_actions": 21,
+          "inference_policy_params": 30566,
+          "trainable_params": 4326,
+          "stored_training_params": 34892
+        },
+        "policy_only_mean_ms": 0.07887073333333333,
+        "policy_only_sd_ms": 0.0040156277038036715,
+        "policy_only_p95_ms": 0.10132499999999998,
+        "local_decision_mean_ms": 0.28138579999999996,
+        "local_decision_sd_ms": 0.00930219627172948,
+        "local_decision_p95_ms": 0.33934999999999993
+      },
+      "dyna_esn": {
+        "params": {
+          "obs_dim": 77,
+          "num_actions": 21,
+          "inference_policy_params": 10368,
+          "trainable_params": 6976,
+          "stored_training_params": 27712,
+          "q_readout_params": 1344,
+          "model_readout_params": 5632
+        },
+        "policy_only_mean_ms": 0.04696033333333333,
+        "policy_only_sd_ms": 0.001944348005544959,
+        "policy_only_p95_ms": 0.057309999999999986,
+        "local_decision_mean_ms": 0.24324966666666667,
+        "local_decision_sd_ms": 0.004844623291168601,
+        "local_decision_p95_ms": 0.3034
+      }
+    },
+    "N10_M10_d77": {
+      "proposed_esn_ddqn": {
+        "params": {
+          "obs_dim": 77,
+          "num_actions": 21,
+          "inference_policy_params": 30566,
+          "trainable_params": 4326,
+          "stored_training_params": 34892
+        },
+        "policy_only_mean_ms": 0.07459180000000001,
+        "policy_only_sd_ms": 0.004506474001059166,
+        "policy_only_p95_ms": 0.11242499999999989,
+        "local_decision_mean_ms": 0.2319686,
+        "local_decision_sd_ms": 0.009085462987040813,
+        "local_decision_p95_ms": 0.3117
+      },
+      "dyna_esn": {
+        "params": {
+          "obs_dim": 77,
+          "num_actions": 21,
+          "inference_policy_params": 10368,
+          "trainable_params": 6976,
+          "stored_training_params": 27712,
+          "q_readout_params": 1344,
+          "model_readout_params": 5632
+        },
+        "policy_only_mean_ms": 0.039627,
+        "policy_only_sd_ms": 0.002388352116697484,
+        "policy_only_p95_ms": 0.0474,
+        "local_decision_mean_ms": 0.18395106666666666,
+        "local_decision_sd_ms": 0.006697461888241261,
+        "local_decision_p95_ms": 0.20840499999999992
+      }
+    }
+  }
+}
